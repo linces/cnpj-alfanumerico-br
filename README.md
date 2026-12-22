@@ -1,0 +1,33 @@
+# CNPJ Alfanumérico (Módulo 11 ASCII-48) — JS, Python, PHP e C#
+
+Implementações standalone, sem dependências externas, da validação, cálculo de DV, formatação e geração de **CNPJ Alfanumérico** conforme a especificação oficial da Receita Federal (posições 1–12 em `[0-9A-Z]`, dígitos verificadores 13–14 numéricos, conversão `ASCII - 48`).
+
+**Validador e gerador em lote online (100% no navegador, sem upload):**  
+https://zaptvupt.com.br/ferramentas/cnpj-alfanumerico/
+
+## Regra Matemática (ASCII - 48)
+- Remove máscara (`.`, `/`, `-`) e converte para maiúsculas.
+- Valida `^[0-9A-Z]{12}[0-9]{2}$` e rejeita sequências de 14 caracteres idênticos.
+- Converte cada caractere da base com `valor = ord(c) - 48` (`'0'` = `0`, `'9'` = `9`, `'A'` = `17`, ..., `'Z'` = `42`).
+- Aplica Módulo 11 com os pesos:
+  - DV1: `[5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]`
+  - DV2: `[6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]`
+- Se `soma % 11 < 2`, DV = `0`; caso contrário, `11 - (soma % 11)`.
+
+Compatível retroativamente com todos os CNPJs numéricos tradicionais.
+
+## Arquivos
+| Linguagem | Arquivo | Funções |
+|---|---|---|
+| JavaScript / Node.js | `js/cnpjAlfanumerico.js` | `normalizarCnpj`, `calcularDv`, `validarCnpjAlfanumerico`, `formatarCnpj` |
+| Python 3.10+ | `python/cnpj_alfanumerico.py` | `normalizar_cnpj`, `calcular_dv`, `validar_cnpj_alfanumerico`, `formatar_cnpj` |
+| PHP 8.0+ | `php/CnpjAlfanumerico.php` | `normalizar`, `calcularDv`, `validar`, `formatar` |
+| C# (.NET) | `csharp/CnpjAlfanumerico.cs` | `Normalizar`, `CalcularDv`, `Validar`, `Formatar` |
+
+## Exemplo Oficial de Teste
+- `12.ABC.345/01DE-35` -> **válido** (`12ABC34501DE35`)
+- `11.222.333/0001-81` -> **válido** (CNPJ numérico legado)
+- `12.ABC.345/01DE-36` -> **inválido**
+
+## Licença
+Publicado sob **MIT + NO CLAUDE License (`MITNC-1.0`)** — veja [`LICENSE`](./LICENSE).
