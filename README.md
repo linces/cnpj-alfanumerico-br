@@ -31,5 +31,11 @@ Compatível retroativamente com todos os CNPJs numéricos tradicionais.
 - `11.222.333/0001-81` -> **válido** (CNPJ numérico legado)
 - `12.ABC.345/01DE-36` -> **inválido**
 
+## Ferramentas Online e Ecossistema
+- **Validador online gratuito de CNPJ Alfanumérico:** [https://zaptvupt.com.br/ferramentas/cnpj-alfanumerico/](https://zaptvupt.com.br/ferramentas/cnpj-alfanumerico/)
+- **Validador online NT 2025.002 (`IBS/CBS`):** [https://zaptvupt.com.br/ferramentas/validador-nt-2025-002/](https://zaptvupt.com.br/ferramentas/validador-nt-2025-002/)
+- **Emissão NF-e, NFC-e, NFS-e Nacional e DF-e:** [https://ecossistemafiscal.com.br/](https://ecossistemafiscal.com.br/)
+- **Outros repositórios gratuitos:** [`linces/sefaz-simulador`](https://github.com/linces/sefaz-simulador), [`linces/nfe-xml-lint-go`](https://github.com/linces/nfe-xml-lint-go), [`linces/cnpj-alfanumerico-go`](https://github.com/linces/cnpj-alfanumerico-go)
+
 ## Licença
 Publicado sob **MIT + NO CLAUDE License (`MITNC-1.0`)** — veja [`LICENSE`](./LICENSE).
